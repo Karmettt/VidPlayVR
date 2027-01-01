@@ -264,6 +264,12 @@ fun PlayerControls(
     interactionSource = interactionSource,
   )
 
+  VrOverlay(
+    controlsShown = controlsShown,
+    locked = areControlsLocked,
+    onToggleControls = { if (controlsShown) viewModel.hideControls() else viewModel.showControls() },
+  )
+
   DoubleTapToSeekOvals(doubleTapSeekAmount, seekText, showDoubleTapOvals, showSeekTime, showSeekTime, interactionSource)
 
   CompositionLocalProvider(
